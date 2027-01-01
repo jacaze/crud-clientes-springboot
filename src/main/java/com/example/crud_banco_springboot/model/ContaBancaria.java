@@ -1,5 +1,6 @@
 package com.example.crud_banco_springboot.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
@@ -15,7 +16,13 @@ public class ContaBancaria {
 
     private String numeroConta;
     private String agencia;
+
+    @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal saldo;
+
+    @Version
+    @JsonIgnore
+    private Long version;
 
     @Enumerated(EnumType.STRING)
     private TipoConta tipoConta;
@@ -45,4 +52,7 @@ public class ContaBancaria {
 
     public Cliente getCliente() {return cliente;}
     public void setCliente(Cliente cliente) {this.cliente = cliente;}
+
+    public Long getVersion() {return version;}
+    public void setVersion(Long version) {this.version = version;}
 }
